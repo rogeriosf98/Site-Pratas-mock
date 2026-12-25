@@ -1,0 +1,253 @@
+
+/* ========================================
+   1. APRESENTAÇÃO DO CATÁLOGO
+======================================== */
+
+.catalog-intro {
+    padding: 4rem var(--page-gutter) 3rem;
+    background-color: var(--color-sand);
+    text-align: center;
+}
+
+.catalog-eyebrow {
+    margin-bottom: 0.75rem;
+    color: var(--color-brown);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.catalog-intro h1 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+.catalog-description {
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--color-text);
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+
+/* ========================================
+   2. ÁREA PRINCIPAL DO CATÁLOGO
+======================================== */
+
+.catalog {
+    padding: var(--space-xl) var(--page-gutter);
+    background-color: var(--color-background);
+}
+
+.catalog-heading {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.catalog-heading h2 {
+    margin-bottom: 0.75rem;
+}
+
+.catalog-heading p {
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+
+/* ========================================
+   3. NAVEGAÇÃO POR CATEGORIAS
+======================================== */
+
+.catalog-categories {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+}
+
+.catalog-categories a {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.85rem;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.catalog-categories a:hover,
+.catalog-categories a[aria-current="page"] {
+    border-color: var(--color-graphite);
+    background-color: var(--color-graphite);
+    color: var(--color-surface);
+}
+
+
+/* ========================================
+   4. BARRA DE ORDENAÇÃO
+======================================== */
+
+.catalog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.catalog-results {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+}
+
+.catalog-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.catalog-sort label {
+    color: var(--color-text);
+    font-size: 0.85rem;
+}
+
+.catalog-sort select {
+    max-width: 100%;
+    padding: 0.65rem 2rem 0.65rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+
+/* ========================================
+   5. GRADE DE PRODUTOS
+======================================== */
+
+/*
+   Reutiliza .product-grid e .product-card
+   definidos no CSS compartilhado.
+*/
+
+.catalog .product-grid {
+    width: 100%;
+}
+
+
+/* Mensagem para catálogo sem resultados */
+
+.catalog-empty {
+    margin: 2rem 0 0;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+
+/* ========================================
+   6. RESPONSIVIDADE — TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+    .catalog-intro {
+        padding-top: 3.5rem;
+        padding-bottom: 3rem;
+    }
+
+    .catalog {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .catalog-categories {
+        gap: 0.65rem;
+    }
+
+    .catalog-categories a {
+        padding: 0.6rem 1rem;
+    }
+}
+
+
+/* ========================================
+   7. RESPONSIVIDADE — CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+    .catalog-intro {
+        padding: 2.75rem 1rem 2.5rem;
+    }
+
+    .catalog-intro h1 {
+        font-size: clamp(2.2rem, 9vw, 3rem);
+    }
+
+    .catalog-description {
+        font-size: 0.9rem;
+    }
+
+    .catalog {
+        padding: 2.5rem 1rem;
+    }
+
+    .catalog-heading {
+        margin-bottom: 1.5rem;
+    }
+
+    .catalog-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .catalog-categories {
+        justify-content: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .catalog-categories a {
+        padding: 0.55rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    .catalog-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.85rem;
+    }
+
+    .catalog-sort {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .catalog-sort select {
+        flex: 1;
+        min-width: 0;
+    }
+}
+
+
+/* ========================================
+   8. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .catalog-categories a {
+        transition: none;
+    }
+}
+
+

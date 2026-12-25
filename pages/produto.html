@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Conheça os detalhes desta joia de prata 925 e encontre uma peça especial para acompanhar a sua história."
+    >
+
+    <title>Detalhes da Joia | Nome da Marca</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/product.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+
+        <div class="header-brand">
+            <a href="../index.html" aria-label="Página inicial">
+                <span>Nome da Marca</span>
+            </a>
+        </div>
+
+        <div class="header-navigation">
+
+            <nav class="main-navigation" aria-label="Navegação principal">
+                <ul>
+                    <li>
+                        <a href="../index.html">Início</a>
+                    </li>
+
+                    <li>
+                        <a href="produtos.html">Joias</a>
+                    </li>
+
+                    <li>
+                        <a href="sobre.html">Sobre</a>
+                    </li>
+
+                    <li>
+                        <a href="contato.html">Contato</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <nav class="header-actions" aria-label="Sacola de compras">
+                <ul>
+                    <li>
+                        <a href="sacola.html">
+                            Sacola
+                            <span class="cart-count" hidden>0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="product-page">
+
+        <!-- CAMINHO DE NAVEGAÇÃO -->
+        <nav class="product-breadcrumb" aria-label="Você está aqui">
+
+            <a href="../index.html">Início</a>
+
+            <span aria-hidden="true">/</span>
+
+            <a href="produtos.html">Joias</a>
+
+            <span aria-hidden="true">/</span>
+
+            <span aria-current="page" id="product-breadcrumb-name">
+                Detalhes do produto
+            </span>
+
+        </nav>
+
+        <!-- DETALHES DO PRODUTO -->
+        <section
+            class="product-details"
+            aria-labelledby="product-name"
+        >
+
+            <!-- GALERIA DE IMAGENS -->
+            <div class="product-gallery">
+
+                <!-- IMAGEM PRINCIPAL -->
+                <div class="product-main-image">
+
+                    <img
+                        id="product-image"
+                        src="../assets/images/products/anel-1.png"
+                        alt="Imagem da joia selecionada"
+                    >
+
+                </div>
+
+                <!-- MINIATURAS -->
+                <div
+                    class="product-thumbnails"
+                    role="group"
+                    aria-label="Outras imagens do produto"
+                >
+                    <!-- Miniaturas inseridas pelo JavaScript -->
+                </div>
+
+            </div>
+
+            <!-- INFORMAÇÕES DO PRODUTO -->
+            <div class="product-info">
+
+                <p
+                    class="product-category"
+                    id="product-category"
+                >
+                    Prata 925
+                </p>
+
+                <h1 id="product-name">
+                    Carregando produto...
+                </h1>
+
+                <p
+                    class="product-price"
+                    id="product-price"
+                >
+                    Carregando preço...
+                </p>
+
+                <p
+                    class="product-description"
+                    id="product-description"
+                >
+                    Carregando informações do produto...
+                </p>
+
+                <!-- DISPONIBILIDADE -->
+                <p
+                    class="product-availability"
+                    id="product-availability"
+                    aria-live="polite"
+                >
+                    Verificando disponibilidade...
+                </p>
+
+                <!-- SELEÇÃO DE QUANTIDADE -->
+                <div class="product-quantity">
+
+                    <label for="product-quantity">
+                        Quantidade
+                    </label>
+
+                    <div class="quantity-controls">
+
+                        <button
+                            type="button"
+                            id="decrease-quantity"
+                            aria-label="Diminuir quantidade"
+                            disabled
+                        >
+                            -
+                        </button>
+
+                        <input
+                            type="number"
+                            id="product-quantity"
+                            value="1"
+                            min="1"
+                            step="1"
+                            readonly
+                            aria-label="Quantidade selecionada"
+                        >
+
+                        <button
+                            type="button"
+                            id="increase-quantity"
+                            aria-label="Aumentar quantidade"
+                            disabled
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- ADICIONAR À SACOLA -->
+                <button
+                    type="button"
+                    class="product-add-cart"
+                    id="add-to-cart"
+                    disabled
+                >
+                    Adicionar à sacola
+                </button>
+
+                <!-- BENEFÍCIOS -->
+                <div class="product-benefits">
+
+                    <p>
+                        Joias selecionadas com atenção aos detalhes.
+                    </p>
+
+                    <p>
+                        Atendimento próximo e personalizado.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- INFORMAÇÕES COMPLEMENTARES -->
+        <section
+            class="product-extra"
+            aria-labelledby="product-extra-title"
+        >
+
+            <h2 id="product-extra-title">
+                Detalhes da peça
+            </h2>
+
+            <p>
+                Consulte nossa equipe para confirmar as características
+                e os cuidados recomendados para esta joia.
+            </p>
+
+        </section>
+
+        <!-- VOLTAR AO CATÁLOGO -->
+        <div class="product-back">
+
+            <a href="produtos.html">
+                Voltar para todas as joias
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+        <nav aria-label="Links institucionais">
+
+            <ul>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+
+                <li>
+                    <a href="entrega.html">Entrega</a>
+                </li>
+
+                <li>
+                    <a href="trocas.html">Trocas e devoluções</a>
+                </li>
+
+                <li>
+                    <a href="privacidade.html">Privacidade</a>
+                </li>
+            </ul>
+
+        </nav>
+
+        <p>
+            &copy; <span id="current-year">2026</span>
+            Nome da Marca. Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script type="module" src="../assets/js/product.js"></script>
+
+</body>
+</html>
+

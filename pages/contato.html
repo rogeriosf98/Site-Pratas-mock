@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Entre em contato com nossa loja de joias de prata 925. Estamos disponíveis para ajudar você a encontrar sua próxima joia."
+    >
+
+    <title>Contato | Nome da Marca</title>
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/contact.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+
+        <div class="header-brand">
+            <a href="../index.html" aria-label="Página inicial">
+                <span>Nome da Marca</span>
+            </a>
+        </div>
+
+        <div class="header-navigation">
+
+            <nav class="main-navigation" aria-label="Navegação principal">
+                <ul>
+                    <li>
+                        <a href="../index.html">Início</a>
+                    </li>
+
+                    <li>
+                        <a href="produtos.html">Joias</a>
+                    </li>
+
+                    <li>
+                        <a href="sobre.html">Sobre</a>
+                    </li>
+
+                    <li>
+                        <a href="contato.html" aria-current="page">Contato</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <nav class="header-actions" aria-label="Conta e sacola">
+                <ul>
+                    <li>
+                        <a href="conta.html">Entrar</a>
+                    </li>
+
+                    <li>
+                        <a href="sacola.html">Sacola</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="contact-page">
+
+        <!-- APRESENTAÇÃO -->
+        <section class="contact-hero" aria-labelledby="contact-title">
+
+            <p class="contact-eyebrow">
+                Estamos aqui para ajudar
+            </p>
+
+            <h1 id="contact-title">
+                Entre em contato
+            </h1>
+
+            <p class="contact-intro">
+                Tem dúvidas sobre uma joia, deseja saber mais sobre
+                nossos produtos ou precisa de ajuda? Será um prazer
+                conversar com você.
+            </p>
+
+        </section>
+
+        <!-- INFORMAÇÕES E FORMULÁRIO -->
+        <section class="contact-content" aria-label="Canais de contato">
+
+            <!-- INFORMAÇÕES DE CONTATO -->
+            <div class="contact-information">
+
+                <p class="contact-eyebrow">
+                    Fale com a gente
+                </p>
+
+                <h2>
+                    Vamos conversar?
+                </h2>
+
+                <p class="contact-information-description">
+                    Os canais abaixo são ilustrativos e estão desativados nesta demonstração.
+                </p>
+
+                <div class="contact-methods">
+
+                    <article class="contact-method">
+                        <h3>WhatsApp</h3>
+
+                        <p>
+                            Entre em contato para consultar produtos,
+                            preços e disponibilidade.
+                        </p>
+
+                        <a aria-disabled="true">
+                            Canal indisponível
+                        </a>
+                    </article>
+
+                    <article class="contact-method">
+                        <h3>Instagram</h3>
+
+                        <p>
+                            Acompanhe nossas novidades e conheça
+                            mais peças da coleção.
+                        </p>
+
+                        <a aria-disabled="true">
+                            Perfil indisponível
+                        </a>
+                    </article>
+
+                    <article class="contact-method">
+                        <h3>E-mail</h3>
+
+                        <p>
+                            Para dúvidas e outras solicitações,
+                            você também poderá falar conosco por e-mail.
+                        </p>
+
+                        <a aria-disabled="true">
+                            E-mail indisponível
+                        </a>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <!-- FORMULÁRIO DE CONTATO -->
+            <div class="contact-form-container">
+
+                <h2>
+                    Simule uma mensagem
+                </h2>
+
+                <p class="contact-form-description">
+                    Use dados fictícios para testar o formulário.
+                </p>
+
+                <form class="contact-form" id="contact-form">
+
+                    <div class="form-field">
+                        <label for="contact-name">
+                            Nome
+                        </label>
+
+                        <input
+                            type="text"
+                            id="contact-name"
+                            autocomplete="name"
+                            placeholder="Seu nome"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-email">
+                            E-mail
+                        </label>
+
+                        <input
+                            type="email"
+                            id="contact-email"
+                            autocomplete="email"
+                            placeholder="nome@example.invalid"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-subject">
+                            Assunto
+                        </label>
+
+                        <select
+                            id="contact-subject"
+                            required
+                        >
+                            <option value="" selected disabled>
+                                Selecione um assunto
+                            </option>
+
+                            <option value="produtos">
+                                Dúvidas sobre produtos
+                            </option>
+
+                            <option value="pedidos">
+                                Pedidos e disponibilidade
+                            </option>
+
+                            <option value="entrega">
+                                Entrega
+                            </option>
+
+                            <option value="trocas">
+                                Trocas e devoluções
+                            </option>
+
+                            <option value="outros">
+                                Outros assuntos
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="contact-message">
+                            Mensagem
+                        </label>
+
+                        <textarea
+                            id="contact-message"
+                            rows="6"
+                            placeholder="Escreva sua mensagem..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="contact-submit">
+                        Simular envio
+                    </button>
+
+                    <p class="contact-form-note">
+                        Nenhuma informação será enviada.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+        <nav aria-label="Links institucionais">
+            <ul>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+
+                <li>
+                    <a href="entrega.html">Entrega</a>
+                </li>
+
+                <li>
+                    <a href="trocas.html">Trocas e devoluções</a>
+                </li>
+
+                <li>
+                    <a href="privacidade.html">Privacidade</a>
+                </li>
+            </ul>
+        </nav>
+
+        <p>
+            &copy; <span id="current-year">2026</span>
+            Nome da Marca. Todos os direitos reservados.
+        </p>
+
+    </footer>
+
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", (event) => {
+            event.preventDefault();
+            alert("Simulação concluída. Nenhuma mensagem foi enviada.");
+        });
+    </script>
+</body>
+</html>

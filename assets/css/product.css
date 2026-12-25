@@ -1,0 +1,379 @@
+
+/* ========================================
+   1. PÁGINA DO PRODUTO
+======================================== */
+
+.product-page {
+    padding: 2rem var(--page-gutter) var(--space-xl);
+    background-color: var(--color-background);
+}
+
+/* ========================================
+   2. CAMINHO DE NAVEGAÇÃO
+======================================== */
+
+.product-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.product-breadcrumb a {
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+}
+
+.product-breadcrumb a:hover {
+    color: var(--color-brown);
+}
+
+.product-breadcrumb [aria-current="page"] {
+    color: var(--color-text);
+}
+
+/* ========================================
+   3. ESTRUTURA PRINCIPAL
+======================================== */
+
+.product-details {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: start;
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: var(--container-width);
+    margin: 0 auto;
+}
+
+/* ========================================
+   4. GALERIA DE IMAGENS
+======================================== */
+
+.product-gallery {
+    min-width: 0;
+}
+
+.product-main-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background-color: var(--color-surface);
+}
+
+.product-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.product-thumbnails {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* Estilo preparado para futuras miniaturas */
+
+.product-thumbnail {
+    width: 76px;
+    height: 76px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+
+.product-thumbnail:hover,
+.product-thumbnail[aria-current="true"] {
+    border-color: var(--color-graphite);
+}
+
+.product-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ========================================
+   5. INFORMAÇÕES DO PRODUTO
+======================================== */
+
+.product-info {
+    min-width: 0;
+    padding-top: 0.75rem;
+}
+
+.product-category {
+    margin-bottom: 0.75rem;
+    color: var(--color-brown);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.product-info h1 {
+    margin-bottom: 1.25rem;
+    color: var(--color-graphite);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 3.5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.product-price {
+    margin-bottom: 1.5rem;
+    color: var(--color-text);
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+.product-description {
+    margin-bottom: 2rem;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+/* ========================================
+   6. BOTÃO DE CONTATO
+======================================== */
+
+.product-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 52px;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--color-graphite);
+    background-color: var(--color-graphite);
+    color: var(--color-surface);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: center;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.product-whatsapp:hover {
+    border-color: var(--color-brown);
+    background-color: var(--color-brown);
+}
+
+.product-whatsapp:focus-visible,
+.product-breadcrumb a:focus-visible,
+.product-back a:focus-visible {
+    outline: 2px solid var(--color-brown);
+    outline-offset: 4px;
+}
+
+.product-availability {
+    margin: 1rem 0 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   7. BENEFÍCIOS
+======================================== */
+
+.product-benefits {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.product-benefits p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* ========================================
+   8. DETALHES COMPLEMENTARES
+======================================== */
+
+.product-extra {
+    max-width: var(--container-width);
+    margin: 5rem auto 0;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.product-extra h2 {
+    margin-bottom: 1rem;
+    color: var(--color-graphite);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.product-extra p {
+    max-width: 700px;
+    margin-bottom: 0;
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+/* ========================================
+   9. VOLTAR AO CATÁLOGO
+======================================== */
+
+.product-back {
+    max-width: var(--container-width);
+    margin: 3rem auto 0;
+    text-align: center;
+}
+
+.product-back a {
+    display: inline-block;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--color-brown);
+    color: var(--color-brown);
+    font-size: 0.9rem;
+    transition: color var(--transition-fast);
+}
+
+.product-back a:hover {
+    color: var(--color-graphite);
+}
+
+/* ========================================
+   10. RESPONSIVIDADE — TABLET
+======================================== */
+
+@media (max-width: 900px) {
+    .product-page {
+        padding-top: 1.5rem;
+    }
+
+    .product-breadcrumb {
+        margin-bottom: 2rem;
+    }
+
+    .product-details {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+        gap: 2rem;
+    }
+
+    .product-info h1 {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+    }
+
+    .product-price {
+        font-size: 1.25rem;
+    }
+
+    .product-extra {
+        margin-top: 3.5rem;
+    }
+}
+
+/* ========================================
+   11. RESPONSIVIDADE — CELULAR
+======================================== */
+
+@media (max-width: 600px) {
+    .product-page {
+        padding: 1.25rem 1rem 3rem;
+    }
+
+    .product-breadcrumb {
+        gap: 0.4rem;
+        margin-bottom: 1.5rem;
+        font-size: 0.75rem;
+    }
+
+    .product-details {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .product-main-image {
+        aspect-ratio: 1 / 1;
+    }
+
+    .product-thumbnails {
+        gap: 0.5rem;
+    }
+
+    .product-thumbnail {
+        width: 64px;
+        height: 64px;
+    }
+
+    .product-info {
+        padding-top: 0;
+    }
+
+    .product-info h1 {
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    .product-price {
+        margin-bottom: 1.25rem;
+        font-size: 1.25rem;
+    }
+
+    .product-description {
+        margin-bottom: 1.5rem;
+        font-size: 0.9rem;
+    }
+
+    .product-whatsapp {
+        min-height: 50px;
+    }
+
+    .product-benefits {
+        margin-top: 1.5rem;
+    }
+
+    .product-extra {
+        margin-top: 3rem;
+        padding-top: 2rem;
+    }
+
+    .product-extra h2 {
+        font-size: 1.6rem;
+    }
+
+    .product-extra p {
+        font-size: 0.9rem;
+    }
+
+    .product-back {
+        margin-top: 2rem;
+    }
+}
+
+/* ========================================
+   12. ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .product-breadcrumb a,
+    .product-thumbnail,
+    .product-whatsapp,
+    .product-back a {
+        transition: none;
+    }
+}
