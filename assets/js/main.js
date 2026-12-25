@@ -1,14 +1,7 @@
-
 import { products } from "./data/products.js";
-
-import {
-    getCartCount,
-    updateCartCount
-} from "./cart.js";
 
 // Elementos da página inicial
 const productGrid = document.querySelector(".product-grid");
-const currentYear = document.querySelector("#current-year");
 
 // Formata os preços para o padrão brasileiro
 function formatPrice(value) {
@@ -78,10 +71,15 @@ function renderFeaturedProducts() {
 
     productGrid.innerHTML = "";
 
-    // Seleciona até 4 produtos disponíveis
-    const featuredProducts = products
-        .filter(product => product.stock > 0)
-        .slice(0, 4);
+    const available = products.filter(product => product.stock > 0);
+    const categories = [...new Set(available.map(product => product.category))];
+    const featuredProducts = categories.slice(0, 4).map(category =>
+        available.find(product => product.category === category)
+    );
+    for (const product of available) {
+        if (featuredProducts.length === 4) break;
+        if (!featuredProducts.includes(product)) featuredProducts.push(product);
+    }
 
     if (featuredProducts.length === 0) {
         productGrid.textContent = "Nenhum produto disponível no momento.";
@@ -95,33 +93,4 @@ function renderFeaturedProducts() {
     });
 }
 
-// Atualiza o ano do rodapé
-function updateFooterYear() {
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
-}
-
-// Inicialização da página inicial
-function initializeHomePage() {
-    renderFeaturedProducts();
-
-    updateCartCount();
-
-    updateFooterYear();
-}
-
-// Inicializa as funcionalidades
-initializeHomePage();
-
-// Atualiza o contador quando a sacola muda na mesma aba
-window.addEventListener("cart:updated", () => {
-    updateCartCount();
-});
-
-// Atualiza o contador quando a sacola muda em outra aba
-window.addEventListener("storage", event => {
-    if (event.key === "cart") {
-        updateCartCount();
-    }
-});
+renderFeaturedProducts();

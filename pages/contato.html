@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,62 +7,32 @@
 
     <meta
         name="description"
-        content="Entre em contato com nossa loja de joias de prata 925. Estamos disponíveis para ajudar você a encontrar sua próxima joia."
+        content="Alva Pratas. Simule uma mensagem para a equipe da marca fictícia."
     >
 
-    <title>Contato | Nome da Marca</title>
+    <title>Contato | Alva Pratas</title>
 
     <link rel="stylesheet" href="../assets/css/global.css">
     <link rel="stylesheet" href="../assets/css/contact.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/brand/favicon.svg">
 </head>
 
 <body>
 
     <!-- CABEÇALHO -->
     <header class="site-header">
-
-        <div class="header-brand">
-            <a href="../index.html" aria-label="Página inicial">
-                <span>Nome da Marca</span>
-            </a>
-        </div>
-
+        <div class="header-brand"><a href="../index.html" aria-label="Alva Pratas, início"><img src="../assets/images/brand/alva-pratas.svg" width="180" height="51" alt="Alva Pratas"></a></div>
         <div class="header-navigation">
-
             <nav class="main-navigation" aria-label="Navegação principal">
                 <ul>
-                    <li>
-                        <a href="../index.html">Início</a>
-                    </li>
-
-                    <li>
-                        <a href="produtos.html">Joias</a>
-                    </li>
-
-                    <li>
-                        <a href="sobre.html">Sobre</a>
-                    </li>
-
-                    <li>
-                        <a href="contato.html" aria-current="page">Contato</a>
-                    </li>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="produtos.html">Joias</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html" aria-current="page">Contato</a></li>
                 </ul>
             </nav>
-
-            <nav class="header-actions" aria-label="Conta e sacola">
-                <ul>
-                    <li>
-                        <a href="conta.html">Entrar</a>
-                    </li>
-
-                    <li>
-                        <a href="sacola.html">Sacola</a>
-                    </li>
-                </ul>
-            </nav>
-
+            <nav class="header-actions" aria-label="Sacola de compras"><ul><li><a href="sacola.html">Sacola <span class="cart-count" aria-live="polite">0</span></a></li></ul></nav>
         </div>
-
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
@@ -162,7 +131,7 @@
                     Use dados fictícios para testar o formulário.
                 </p>
 
-                <form class="contact-form" id="contact-form">
+                <form class="contact-form" id="contact-form" autocomplete="off">
 
                     <div class="form-field">
                         <label for="contact-name">
@@ -172,8 +141,7 @@
                         <input
                             type="text"
                             id="contact-name"
-                            autocomplete="name"
-                            placeholder="Seu nome"
+                            placeholder="Nome fictício"
                             required
                         >
                     </div>
@@ -186,7 +154,6 @@
                         <input
                             type="email"
                             id="contact-email"
-                            autocomplete="email"
                             placeholder="nome@example.invalid"
                             required
                         >
@@ -258,33 +225,18 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer">
-
+        <img src="../assets/images/brand/alva-pratas.svg" width="180" height="51" alt="Alva Pratas">
         <nav aria-label="Links institucionais">
             <ul>
-                <li>
-                    <a href="contato.html">Contato</a>
-                </li>
-
-                <li>
-                    <a href="entrega.html">Entrega</a>
-                </li>
-
-                <li>
-                    <a href="trocas.html">Trocas e devoluções</a>
-                </li>
-
-                <li>
-                    <a href="privacidade.html">Privacidade</a>
-                </li>
+                <li><a href="produtos.html">Joias</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html" aria-current="page">Contato</a></li>
             </ul>
         </nav>
-
-        <p>
-            &copy; <span id="current-year">2026</span>
-            Nome da Marca. Todos os direitos reservados.
-        </p>
-
+        <p>© <span id="current-year">2026</span> Alva Pratas · Marca fictícia desenvolvida para portfólio. Nenhuma compra é realizada.</p>
     </footer>
+
+    <script type="module" src="../assets/js/cart.js"></script>
 
     <script>
         document.getElementById("contact-form").addEventListener("submit", (event) => {

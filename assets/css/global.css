@@ -1,20 +1,19 @@
-
 /* ========================================
    1. IDENTIDADE VISUAL E CORES
 ======================================== */
 
 :root {
     /* Cores principais */
-    --color-background: #F7F4EF;
+    --color-background: #F4F1EC;
     --color-surface: #FFFFFF;
-    --color-sand: #D8C7B2;
-    --color-graphite: #292724;
+    --color-sand: #D5C5AF;
+    --color-graphite: #272521;
     --color-silver: #A7A9AC;
     --color-brown: #75604D;
 
     /* Cores funcionais */
     --color-text: #393631;
-    --color-text-muted: #77716A;
+    --color-text-muted: #686158;
     --color-border: #E7E0D7;
     --color-accent: var(--color-brown);
 
@@ -130,6 +129,10 @@ ul {
     list-style: none;
 }
 
+[hidden] {
+    display: none !important;
+}
+
 section {
     padding: var(--space-xl) var(--page-gutter);
 }
@@ -146,7 +149,7 @@ section {
     align-items: center;
     justify-content: space-between;
     gap: var(--space-lg);
-    padding: 1.25rem var(--page-gutter);
+    padding: 0.9rem var(--page-gutter);
     background-color: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
 }
@@ -156,11 +159,7 @@ section {
 }
 
 .header-brand a {
-    display: inline-block;
-    color: var(--color-graphite);
-    font-family: var(--font-heading);
-    font-size: 1.65rem;
-    letter-spacing: 0.06em;
+    display: block;
 }
 
 .header-navigation {
@@ -230,14 +229,14 @@ section {
 
 @media (max-width: 600px) {
     .site-header {
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
         gap: 0.75rem;
         padding: 1rem;
     }
 
-    .header-brand a {
-        font-size: 1.5rem;
+    .header-brand img {
+        width: 148px;
     }
 
     .header-navigation {
@@ -265,13 +264,13 @@ section {
 ======================================== */
 
 .hero {
+    position: relative;
     display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-columns: 0.76fr 1.24fr;
     align-items: center;
     gap: var(--space-lg);
-    min-height: 480px;
-    padding-top: var(--space-xl);
-    padding-bottom: var(--space-xl);
+    min-height: 360px;
+    padding-block: var(--space-md);
     background-color: var(--color-sand);
 }
 
@@ -290,6 +289,7 @@ section {
 }
 
 .hero-content h1 {
+    text-wrap: balance;
     margin-bottom: var(--space-md);
 }
 
@@ -314,6 +314,13 @@ section {
         border-color var(--transition-fast);
 }
 
+/* Um único link também cobre o convite impresso na foto. */
+.hero-content > a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
 .hero-content > a:hover {
     border-color: var(--color-brown);
     background-color: var(--color-brown);
@@ -325,9 +332,7 @@ section {
 
 .hero-media img {
     width: 100%;
-    aspect-ratio: 1920 / 900;
-    object-fit: cover;
-    object-position: center;
+    height: auto;
 }
 
 
@@ -386,11 +391,6 @@ section {
 
     .hero-content > a {
         padding: 0.85rem 1.4rem;
-    }
-
-    .hero-media img {
-        aspect-ratio: 4 / 3;
-        object-position: center;
     }
 }
 
@@ -915,6 +915,15 @@ section {
     color: var(--color-surface);
 }
 
+.site-footer > img {
+    align-self: center;
+    filter: brightness(0) invert(1);
+}
+
+.site-footer a:focus-visible {
+    outline-color: var(--color-sand);
+}
+
 /* Links institucionais */
 
 .site-footer nav {
@@ -992,3 +1001,8 @@ section {
     }
 }
 
+
+@media (max-width: 360px) {
+    .main-navigation ul, .header-navigation { gap: 0.5rem; }
+    .site-header { padding-inline: 0.65rem; }
+}

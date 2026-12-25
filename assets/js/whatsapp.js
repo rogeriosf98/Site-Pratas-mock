@@ -1,4 +1,3 @@
-
 import {
     getCart,
     getCartSubtotal
@@ -37,7 +36,7 @@ function generateOrderSummary() {
 
     const subtotal = getCartSubtotal();
 
-    let message = "Resumo do pedido\n\n";
+    let message = "Alva Pratas — Resumo do pedido\n\n";
 
     cart.forEach((product, index) => {
         const itemSubtotal = product.price * product.quantity;

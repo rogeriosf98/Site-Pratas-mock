@@ -17,3 +17,12 @@ node_modules/
 
 # Logs
 *.log
+
+# Materiais de referência locais
+/_entrada-imagens/
+/Alva-Pratas-Backup-*/
+/backups/
+/capturas/
+/originais/
+/assets/images/**/*.png
+/assets/images/categories/categoria-aneis-800x800.webp

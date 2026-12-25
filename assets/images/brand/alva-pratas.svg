@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 68" color="#38271b">
+  <title>Alva Pratas</title>
+  <g transform="translate(0 2)"><path d="M32 3 60 30 32 61 4 30Z M4 30 19 28 32 3 45 28 60 30 M19 28 32 61 45 28" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.1"/></g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="155" y="44" font-family="Georgia,serif" font-size="56" letter-spacing="4" textLength="163" lengthAdjust="spacingAndGlyphs">ALVA</text>
+    <text x="158" y="64" font-family="Arial,sans-serif" font-size="14" letter-spacing="8">PRATAS</text>
+    <path d="M74 58h22v1H74zm136 0h22v1h-22z"/>
+  </g>
+</svg>

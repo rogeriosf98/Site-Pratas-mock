@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -8,18 +7,19 @@
 
     <meta
         name="description"
-        content="Revise os produtos escolhidos e confira sua sacola de compras."
+        content="Alva Pratas. Revise os produtos escolhidos e confira sua sacola de compras."
     >
 
     <meta name="robots" content="index, follow">
 
-    <title>Minha Sacola | Nome da Marca</title>
+    <title>Minha Sacola | Alva Pratas</title>
 
     <!-- CSS GLOBAL -->
     <link rel="stylesheet" href="../assets/css/global.css">
 
     <!-- CSS DA SACOLA -->
     <link rel="stylesheet" href="../assets/css/cart.css">
+    <link rel="icon" type="image/svg+xml" href="../assets/images/brand/favicon.svg">
 </head>
 
 <body>
@@ -29,46 +29,18 @@
     ======================================= -->
 
     <header class="site-header">
-
-        <div class="header-top">
-
-            <a href="../index.html" class="header-logo">
-                Joias de Prata
-            </a>
-
-        </div>
-
-        <div class="header-bottom">
-
-            <nav class="main-nav" aria-label="Navegação principal">
-
-                <a href="../index.html">Início</a>
-
-                <a href="produtos.html">Joias</a>
-
-                <a href="sobre.html">Sobre</a>
-
-                <a href="contato.html">Contato</a>
-
+        <div class="header-brand"><a href="../index.html" aria-label="Alva Pratas, início"><img src="../assets/images/brand/alva-pratas.svg" width="180" height="51" alt="Alva Pratas"></a></div>
+        <div class="header-navigation">
+            <nav class="main-navigation" aria-label="Navegação principal">
+                <ul>
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="produtos.html">Joias</a></li>
+                    <li><a href="sobre.html">Sobre</a></li>
+                    <li><a href="contato.html">Contato</a></li>
+                </ul>
             </nav>
-
-            <div class="header-actions">
-
-                <a
-                    href="sacola.html"
-                    class="header-cart active"
-                    aria-label="Sacola de compras"
-                    aria-current="page"
-                >
-                    Sacola
-
-                    <span class="cart-count" hidden>0</span>
-                </a>
-
-            </div>
-
+            <nav class="header-actions" aria-label="Sacola de compras"><ul><li><a href="sacola.html" aria-current="page">Sacola <span class="cart-count" aria-live="polite">0</span></a></li></ul></nav>
         </div>
-
     </header>
 
 
@@ -178,7 +150,7 @@
 
             <!-- RESUMO DO PEDIDO -->
 
-            <aside class="cart-summary" id="cart-summary">
+            <aside class="cart-summary" id="cart-summary" hidden>
 
                 <h2>Resumo do pedido</h2>
 
@@ -197,7 +169,7 @@
                     <span>Entrega</span>
 
                     <span id="cart-shipping">
-                        A combinar
+                        Não se aplica
                     </span>
 
                 </div>
@@ -282,79 +254,18 @@
     ======================================= -->
 
     <footer class="site-footer">
-
-        <div class="footer-content">
-
-            <div class="footer-brand">
-
-                <a href="../index.html" class="footer-logo">
-                    Joias de Prata
-                </a>
-
-                <p>
-                    Joias especiais para acompanhar
-                    momentos da sua história.
-                </p>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Institucional</h3>
-
-                <nav aria-label="Links institucionais">
-
-                    <a href="sobre.html">Sobre nós</a>
-
-                    <a href="contato.html">Contato</a>
-
-                </nav>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Atendimento</h3>
-
-                <nav aria-label="Links de atendimento">
-
-                    <a href="produtos.html">Nossas joias</a>
-
-                    <a href="contato.html">Fale conosco</a>
-
-                </nav>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © <span id="current-year">2026</span>
-                Joias de Prata. Todos os direitos reservados.
-            </p>
-
-        </div>
-
+        <img src="../assets/images/brand/alva-pratas.svg" width="180" height="51" alt="Alva Pratas">
+        <nav aria-label="Links institucionais">
+            <ul>
+                <li><a href="produtos.html">Joias</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+        <p>© <span id="current-year">2026</span> Alva Pratas · Marca fictícia desenvolvida para portfólio. Nenhuma compra é realizada.</p>
     </footer>
 
-
-    <!-- ======================================
-         JAVASCRIPT
-    ======================================= -->
-
-    <script>
-        const currentYear = document.getElementById("current-year");
-
-        if (currentYear) {
-            currentYear.textContent = new Date().getFullYear();
-        }
-    </script>
-
+    <script type="module" src="../assets/js/cart.js"></script>
     <script type="module" src="../assets/js/cart-page.js"></script>
     <script type="module" src="../assets/js/whatsapp.js"></script>
 

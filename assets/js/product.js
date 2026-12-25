@@ -1,4 +1,3 @@
-
 import { products } from "./data/products.js";
 
 import {
@@ -71,7 +70,7 @@ function updateProductQuantity(value) {
     const quantity = Number(value);
 
     const validQuantity = Math.min(
-        Math.max(1, Number.isFinite(quantity) ? quantity : 1),
+        Math.max(1, Number.isInteger(quantity) ? quantity : 1),
         product.stock
     );
 
@@ -256,11 +255,13 @@ function renderProduct(product) {
         productBreadcrumbName.textContent = product.name;
     }
 
-    document.title = `${product.name} | Nome da Marca`;
+    document.title = `${product.name} | Alva Pratas`;
 
     renderGallery(product);
 
+    quantityInput.max = product.stock;
     renderAvailability(product.stock);
+    updateProductQuantity(1);
 }
 
 // ==========================================
@@ -268,9 +269,12 @@ function renderProduct(product) {
 // ==========================================
 
 function renderProductNotFound() {
+    productBreadcrumbName.textContent = "Produto não encontrado";
+    document.querySelector(".product-extra").hidden = true;
+    document.querySelector(".product-back").hidden = true;
     document.querySelector(".product-details").innerHTML = `
         <div class="product-not-found">
-            <h1>Produto não encontrado</h1>
+            <h1 id="product-name">Produto não encontrado</h1>
 
             <p>Não conseguimos localizar esta joia.</p>
 
@@ -278,7 +282,7 @@ function renderProductNotFound() {
         </div>
     `;
 
-    document.title = "Produto não encontrado | Nome da Marca";
+    document.title = "Produto não encontrado | Alva Pratas";
 }
 
 // ==========================================

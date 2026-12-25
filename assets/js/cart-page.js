@@ -1,4 +1,3 @@
- 
 import {
     getCart,
     updateQuantity,
@@ -68,7 +67,7 @@ function createCartItem(product) {
                 </h3>
 
                 <p class="cart-item-category">
-                    ${product.category}
+                    ${product.category === 'aneis' ? 'Anéis' : product.category}
                 </p>
 
                 <p class="cart-item-price">
@@ -132,55 +131,17 @@ function createCartItem(product) {
         </div>
     `;
 
-    // Diminuir quantidade
-    const decreaseButton = article.querySelector(
-        ".cart-quantity-decrease"
-    );
-
-    decreaseButton.addEventListener("click", () => {
-        const newQuantity = product.quantity - 1;
-
-        if (newQuantity >= 1) {
-            const updated = updateQuantity(product.id, newQuantity);
-
-            if (updated) {
-                renderCart();
-            }
-        }
-    });
-
-    // Aumentar quantidade
-    const increaseButton = article.querySelector(
-        ".cart-quantity-increase"
-    );
-
-    increaseButton.addEventListener("click", () => {
-        const newQuantity = product.quantity + 1;
-
-        if (newQuantity <= product.stock) {
-            const updated = updateQuantity(product.id, newQuantity);
-
-            if (updated) {
-                renderCart();
-            } else {
+    for (const [action, delta] of [["decrease", -1], ["increase", 1]]) {
+        const button = article.querySelector(".cart-quantity-" + action);
+        button.addEventListener("click", () => {
+            if (!updateQuantity(product.id, product.quantity + delta)) {
                 alert("Não foi possível atualizar a quantidade.");
             }
-        } else {
-            alert("Quantidade indisponível em estoque.");
-        }
-    });
+        });
+    }
 
-    // Remover produto
-    const removeButton = article.querySelector(
-        ".cart-item-remove"
-    );
-
-    removeButton.addEventListener("click", () => {
-        const removed = removeFromCart(product.id);
-
-        if (removed) {
-            renderCart();
-        }
+    article.querySelector(".cart-item-remove").addEventListener("click", () => {
+        if (!removeFromCart(product.id)) alert("Não foi possível remover a joia.");
     });
 
     return article;
@@ -260,11 +221,15 @@ function renderCart() {
 
     renderEmptyCart(isEmpty);
 
-    if (!isEmpty) {
-        renderCartItems(cart);
-
-        renderCartSummary(cart);
+    const active = document.activeElement;
+    const row = active.closest(".cart-item");
+    renderCartItems(cart);
+    if (row) {
+        const next = cartItemsContainer.querySelector(`[data-product-id="${row.dataset.productId}"]`);
+        const control = next?.querySelector("." + active.classList[0] + ":enabled");
+        (control || next?.querySelector("button:enabled") || cartItemsContainer.querySelector("button:enabled") || cartEmpty.querySelector("a"))?.focus();
     }
+    renderCartSummary(cart);
 
     renderCartCount();
 }
@@ -273,18 +238,6 @@ function renderCart() {
 // ATUALIZAÇÃO ENTRE PÁGINAS
 // ==========================================
 
-window.addEventListener("storage", event => {
-    if (event.key === "cart") {
-        renderCart();
-    }
-});
-
-window.addEventListener("cart:updated", () => {
-    renderCart();
-});
-
-// ==========================================
-// INICIALIZAÇÃO
-// ==========================================
-
+window.addEventListener("pageshow", renderCart);
+window.addEventListener("cart:updated", renderCart);
 renderCart();

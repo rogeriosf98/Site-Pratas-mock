@@ -1,11 +1,10 @@
-
 import { products } from "./data/products.js";
 
 // ==========================================
 // CONFIGURAÇÕES
 // ==========================================
 
-const CART_STORAGE_KEY = "cart";
+const CART_STORAGE_KEY = "alva-pratas-cart";
 
 // ==========================================
 // RECUPERAR DADOS SALVOS
@@ -21,17 +20,15 @@ function getStoredCart() {
             return [];
         }
 
-        return cart
-            .filter(item =>
-                item &&
-                typeof item.id === "string" &&
-                Number.isInteger(item.quantity) &&
-                item.quantity > 0
-            )
-            .map(item => ({
-                id: item.id,
-                quantity: item.quantity
-            }));
+        // Aceita apenas itens do catálogo atual e limita a soma ao estoque.
+        const quantities = new Map();
+        for (const item of cart) {
+            const product = products.find(product => product.id === item?.id);
+            if (!product?.stock || !Number.isInteger(item.quantity) || item.quantity < 1) continue;
+            const total = (quantities.get(item.id) || 0) + item.quantity;
+            quantities.set(item.id, Math.min(total, product.stock));
+        }
+        return Array.from(quantities, ([id, quantity]) => ({ id, quantity }));
 
     } catch (error) {
         console.error("Erro ao recuperar a sacola:", error);
@@ -260,5 +257,15 @@ export function updateCartCount() {
     const totalItems = getCartCount();
 
     cartCount.textContent = totalItems;
-    cartCount.hidden = totalItems === 0;
+    cartCount.setAttribute("aria-label", totalItems === 1 ? "1 item" : totalItems + " itens");
 }
+
+window.addEventListener("storage", event => {
+    if (event.key === CART_STORAGE_KEY || event.key === null) {
+        updateCartCount();
+        window.dispatchEvent(new Event("cart:updated"));
+    }
+});
+window.addEventListener("pageshow", updateCartCount);
+document.getElementById("current-year").textContent = new Date().getFullYear();
+updateCartCount();
